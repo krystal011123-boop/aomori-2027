@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>아오모리 가족 겨울여행 · 2027</title>
+  <meta name="description" content="2027. 1. 7 – 1. 10 아오모리 3박 4일 가족 겨울여행 일정과 지도">
+  <!-- 가족용 개인 일정이므로 검색엔진 노출을 막습니다 -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#c2d6eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="아오모리 2027">
+  <meta property="og:title" content="아오모리 가족 겨울여행 · 2027">
+  <meta property="og:description" content="1/7 – 1/10 · 3박 4일 일정과 지도">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css"
+        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#days">일정으로 바로가기</a>
+
+  <div class="col">
+    <header class="hero" id="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="mountains" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+        <path class="m1" d="M0 96 C 28 76, 50 70, 76 80 S 120 50, 150 56 S 196 84, 222 68 S 268 34, 300 48 S 352 76, 372 66 S 394 60, 400 62 V150 H0 Z"/>
+        <path class="m2" d="M0 114 C 40 94, 70 90, 104 100 S 160 84, 196 94 S 252 108, 290 92 S 360 88, 400 100 V150 H0 Z"/>
+        <path class="m3" d="M0 132 C 60 120, 110 120, 160 128 S 260 136, 310 126 S 380 120, 400 124 V150 H0 Z"/>
+      </svg>
+      <canvas id="snow" aria-hidden="true"></canvas>
+
+      <div class="hero-top reveal" style="--i:0">
+        <span class="brand" data-icon="snow">AOMORI 2027</span>
+        <button class="icon-btn" id="btnShare" type="button" aria-label="링크 공유" data-icon="share"></button>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow reveal" style="--i:1">WINTER FAMILY TRIP</p>
+        <h1 class="reveal" style="--i:2">아오모리<span>가족 겨울여행</span></h1>
+        <p class="period reveal" style="--i:3" id="period"></p>
+        <ul class="facts reveal" style="--i:4" id="facts"></ul>
+        <button class="status reveal" style="--i:5" id="status" type="button"></button>
+      </div>
+    </header>
+
+    <!-- 일정 영역: 이 안에서만 날짜 탭과 지도가 상단에 고정됩니다 -->
+    <div class="stage">
+      <div class="dock" id="dock">
+        <div class="tabs-row">
+          <nav class="tabs" id="tabs" role="tablist" aria-label="날짜 선택"></nav>
+          <button class="menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false" data-icon="menu"></button>
+        </div>
+
+        <div class="map-card" id="mapCard">
+          <div id="map" role="region" aria-label="아오모리 일정 지도"></div>
+          <div class="map-ctrl" id="mapCtrl">
+            <button type="button" id="btnZoomIn" class="only-pointer" aria-label="확대" data-icon="plus"></button>
+            <button type="button" id="btnZoomOut" class="only-pointer" aria-label="축소" data-icon="minus"></button>
+            <button type="button" id="btnFit" aria-label="전체 일정 보기" data-icon="fit"></button>
+            <button type="button" id="btnPlay" aria-label="순서대로 재생"></button>
+            <button type="button" id="btnLocate" aria-label="내 위치 보기" data-icon="locate"></button>
+            <button type="button" id="btnSize" class="only-mobile" aria-label="지도 크게 보기" data-icon="expand"></button>
+          </div>
+          <div class="stepper" id="stepper">
+            <button type="button" class="step-btn" id="btnPrev" aria-label="이전 일정" data-icon="chevL"></button>
+            <div class="sel" id="sel" aria-live="polite">
+              <div class="sel-inner" id="selInner"></div>
+              <span class="sel-progress" id="selProgress" aria-hidden="true"></span>
+            </div>
+            <button type="button" class="step-btn" id="btnNext" aria-label="다음 일정" data-icon="chevR"></button>
+          </div>
+        </div>
+      </div>
+
+      <main id="days" class="days" tabindex="-1"></main>
+    </div>
+
+    <section class="sec" id="checklist" aria-labelledby="chkTitle">
+      <div class="sec-head">
+        <h2 id="chkTitle" data-icon="list">예약 · 확인 사항</h2>
+        <span class="progress-pill" id="chkCount">0 / 0</span>
+      </div>
+      <ul class="chk-list" id="chkList"></ul>
+      <p class="sec-foot">체크 상태는 이 기기(브라우저)에만 저장돼요.</p>
+    </section>
+
+    <section class="sec" id="weather" aria-labelledby="wxTitle">
+      <div class="sec-head">
+        <h2 id="wxTitle" data-icon="cloud">현지 날씨</h2>
+        <small>Open-Meteo</small>
+      </div>
+      <div id="wx"><p class="wx-loading">날씨를 불러오는 중…</p></div>
+    </section>
+
+    <section class="sec" id="notes" aria-labelledby="notesTitle">
+      <div class="sec-head"><h2 id="notesTitle" data-icon="note">참고</h2></div>
+      <ul class="notes" id="notesList"></ul>
+    </section>
+
+    <footer class="foot">
+      <span class="flake" data-icon="snow"></span><br>
+      일정·시간은 기존 계획 기준이며 예약 확정 전 재확인이 필요합니다.<br>
+      지도 위 연결선은 일정 순서를 나타내며 실제 이동 경로가 아닙니다.<br>
+      지도 <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+      · 날씨 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+  </div>
+
+  <div class="drawer" id="drawer" aria-hidden="true" inert>
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head" id="drawerHead">
+        <span class="handle" aria-hidden="true"></span>
+        <div class="drawer-title-row">
+          <h2 id="drawerTitle">메뉴</h2>
+          <button class="icon-btn" type="button" data-close aria-label="메뉴 닫기" data-icon="close"></button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 지도: Leaflet + MapLibre GL(벡터 배경 지도) — defer로 순서대로 실행 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"
+          integrity="sha256-6ZgdNFWrBbxJPxG37BYUjURFM1ci3B9I7/uKvM+Jbbk=" crossorigin=""></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"
+          integrity="sha256-Hmz4yz61/ZCYeaob82o4P7UGyaWy27+rq85lopTdH8s=" crossorigin=""></script>
+  <script defer src="js/data.js?v=2"></script>
+  <script defer src="js/app.js?v=2"></script>
+</body>
+</html>
