@@ -3,6 +3,9 @@
 2027. 1. 7 (목) – 1. 10 (일) 3박 4일 일정을 지도와 함께 보는 정적 웹페이지입니다.
 빌드 과정이 없는 HTML · CSS · JavaScript라서 GitHub Pages에 그대로 올리면 됩니다.
 
+- 사이트: https://krystal011123-boop.github.io/aomori-2027/
+- 저장소: https://github.com/krystal011123-boop/aomori-2027
+
 ## 파일 구조
 
 ```
@@ -54,23 +57,21 @@ http://localhost:8000/?now=2027-01-08T11:20
 
 ## GitHub Pages로 배포하기
 
-1. GitHub에서 새 저장소를 만듭니다 (예: `aomori-2027`).
-2. 이 폴더에서:
+이미 배포되어 있습니다. 저장소 `aomori-2027`의 `main` 브랜치 루트(`/`)를 GitHub Pages가 그대로 서비스합니다
+(Settings → Pages → Deploy from a branch · main / (root)).
 
-   ```bash
-   git init
-   git add .
-   git commit -m "아오모리 여행 일정 페이지"
-   git branch -M main
-   git remote add origin https://github.com/<계정>/aomori-2027.git
-   git push -u origin main
-   ```
+### 수정한 내용 다시 배포하기
 
-3. 저장소의 **Settings → Pages → Build and deployment**에서
-   Source를 **Deploy from a branch**, Branch를 **main / (root)**로 두고 Save.
-4. 1~2분 뒤 `https://<계정>.github.io/aomori-2027/` 에서 열립니다.
+파일을 고친 뒤 이 폴더에서:
 
-이후에는 파일을 고치고 `git add . && git commit -m "일정 수정" && git push` 하면 자동으로 다시 배포됩니다.
+```bash
+git add .
+git commit -m "일정 수정"
+git push
+```
+
+1~2분 뒤 사이트에 반영됩니다. 저장소 **Actions** 탭의 `pages build and deployment`에서 진행 상황을 볼 수 있습니다.
+CSS나 JS를 고쳤다면 아래 「수정한 뒤 화면이 그대로일 때」처럼 `?v=` 숫자도 올려 주세요.
 
 ### 공개 범위
 
